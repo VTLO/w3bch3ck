@@ -47,7 +47,7 @@ For a signed APK in CI, add the secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYS
 ## Configuration
 
 Copy `.env.example` to `.env` and fill in any optional API keys
-(Google Cloud, Shodan, WhoAPI, SecurityTrails, BuiltWith, URLScan, Tranco, Cloudmersive).
+(Google Cloud, Shodan, SecurityTrails, BuiltWith, URLScan, Tranco, Cloudmersive).
 Every key is optional; checks that need a missing key are skipped.
 
 Other settings: `PORT`, `CHROME_PATH`, `DISABLE_GUI`, `API_TIMEOUT_LIMIT`,

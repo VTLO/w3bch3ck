@@ -24,7 +24,6 @@ import ViewRaw from 'components/misc/ViewRaw';
 import ServerLocationCard from 'components/Results/ServerLocation';
 import ServerInfoCard from 'components/Results/ServerInfo';
 import HostNamesCard from 'components/Results/HostNames';
-import WhoIsCard from 'components/Results/WhoIs';
 import LighthouseCard from 'components/Results/Lighthouse';
 import ScreenshotCard from 'components/Results/Screenshot';
 import SslCertCard from 'components/Results/SslCert';
@@ -65,7 +64,6 @@ import useMotherHook from 'hooks/motherOfAllHooks';
 import {
   getLocation, ServerLocation,
   Cookie,
-  applyWhoIsResults, Whois,
   parseShodanResults, ShodanResults
 } from 'utils/result-processor';
 
@@ -502,16 +500,6 @@ const Results = (): JSX.Element => {
       .then(res => parseJson(res)),
   });
 
-  // Fetch and parse domain whois results
-  const [whoIsResults, updateWhoIsResults] = useMotherHook<Whois | { error: string }>({
-    jobId: 'whois',
-    updateLoadingJobs,
-    addressInfo: { address, addressType, expectedAddressTypes: urlTypeOnly },
-    fetchRequest: () => fetch(`https://api.whoapi.com/?domain=${address}&r=whois&apikey=${keys.whoApi}`)
-      .then(res => parseJson(res))
-      .then(res => applyWhoIsResults(res)),
-  });
-
   // Fetches DNS TXT records
   const [txtRecordResults, updateTxtRecordResults] = useMotherHook({
     jobId: 'txt-records',
@@ -800,13 +788,6 @@ const Results = (): JSX.Element => {
       result: portsResults,
       Component: OpenPortsCard,
       refresh: updatePortsResults,
-      tags: ['server'],
-    }, {
-      id: 'whois',
-      title: 'Domain Info',
-      result: whoIsResults,
-      Component: WhoIsCard,
-      refresh: updateWhoIsResults,
       tags: ['server'],
     }, {
       id: 'txt-records',

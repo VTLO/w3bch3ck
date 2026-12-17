@@ -216,7 +216,6 @@ const jobNames = [
   'robots-txt',
   'status',
   'ports',
-  // 'whois',
   'txt-records',
   'block-lists',
   'features',

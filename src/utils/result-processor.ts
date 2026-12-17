@@ -21,13 +21,6 @@ export interface ServerLocation {
   countryPopulation: number,
 };
 
-export interface Whois {
-  created: string,
-  expires: string,
-  updated: string,
-  nameservers: string[],
-}
-
 export const getLocation = (response: any): ServerLocation => {
   return {
     city: response.city,
@@ -169,20 +162,5 @@ export const parseRobotsTxt = (content: string): { robots: RowProps[] } => {
   });
 
   return { robots: rules };
-}
-
-export const applyWhoIsResults = (response: any) => {
-  if (response.status !== '0') {
-    return {
-      error: response.status_desc,
-    }
-  }
-  const whoIsResults: Whois = {
-    created: response.date_created,
-    expires: response.date_expires,
-    updated: response.date_updated,
-    nameservers: response.nameservers,
-  };
-  return whoIsResults;
 }
 

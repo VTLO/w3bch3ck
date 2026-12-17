@@ -223,11 +223,6 @@ const About = (): JSX.Element => {
             : <a target="_blank" rel="noreferrer" href="https://account.shodan.io/">A Shodan API key</a>
             <i> To show associated hosts for a domain</i>
           </li>
-          <li>
-            <code>REACT_APP_WHO_API_KEY</code>
-            : <a target="_blank" rel="noreferrer" href="https://whoapi.com/">A WhoAPI key</a>
-            <i> Allows for more comprehensive WhoIs records</i>
-          </li>
         </ul>
 
 

@@ -25,6 +25,8 @@ jobs:
           node-version: 20
           cache: yarn
       - run: yarn install --frozen-lockfile --ignore-engines
+      - name: API tests
+        run: node tests/whois.test.js
       - name: Build UI
         run: yarn build
         env:
@@ -39,6 +41,8 @@ jobs:
           curl -fsS http://localhost:3123/ | grep -q '<div id="root">'
           curl -fsS "http://localhost:3123/results/https%3A%2F%2Fexample.com" | grep -q '<div id="root">'
           curl -fsS "http://localhost:3123/api/status?url=https://example.com" | grep -q isUp
+          # Self-contained WHOIS (port 43, IANA -> registry -> registrar)
+          curl -fsS "http://localhost:3123/api/whois?url=https://github.com" | tee whois.json | grep -qi '"Domain_Name":"github.com"'
       - uses: actions/upload-artifact@v4
         with:
           name: w3bch3ck-web

@@ -15,7 +15,8 @@
     "serve": "node server",
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test"
+    "test": "react-scripts test",
+    "test:api": "node tests/whois.test.js"
   },
   "dependencies": {
     "@capacitor/core": "^7",
