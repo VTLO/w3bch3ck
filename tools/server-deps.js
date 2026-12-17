@@ -8,8 +8,8 @@ const SERVER_DEPS = ['axios', 'cheerio', 'connect-history-api-fallback', 'cors',
   'express', 'express-rate-limit', 'flatted', 'follow-redirects', 'got', 'perf_hooks', 'psl', 'puppeteer',
   'traceroute', 'unzipper', 'url-parse', 'wappalyzer', 'xml2js'];
 
-// Need a desktop headless browser: replaced by stubs in the Android build.
-const DESKTOP_ONLY = ['puppeteer', 'wappalyzer'];
+// Need a desktop browser engine or OS tool: replaced by stubs in the Android build.
+const DESKTOP_ONLY = ['puppeteer', 'wappalyzer', 'traceroute'];
 
 const versionOf = d => pkg.dependencies[d] || `^${require(path.join(root, 'node_modules', d, 'package.json')).version}`;
 const installedVersion = d => require(path.join(root, 'node_modules', d, 'package.json')).version;
