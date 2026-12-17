@@ -1,0 +1,134 @@
+name: 📦 Build apps (Android APK + universal web app)
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: apps-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  web:
+    name: Universal web app
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - run: yarn install --frozen-lockfile --ignore-engines
+      - name: API tests
+        run: node tests/whois.test.js
+      - name: Build UI
+        run: yarn build
+        env:
+          CI: true
+      - name: Package w3bch3ck-web.zip
+        run: node tools/make-web-bundle.js
+      - name: Smoke test the bundle
+        run: |
+          cd dist && unzip -q w3bch3ck-web.zip -d smoke && cd smoke/w3bch3ck-web
+          PUPPETEER_SKIP_DOWNLOAD=true npm install --omit=dev
+          PORT=3123 node server.js & sleep 8
+          curl -fsS http://localhost:3123/ | grep -q '<div id="root">'
+          curl -fsS "http://localhost:3123/results/https%3A%2F%2Fexample.com" | grep -q '<div id="root">'
+          curl -fsS "http://localhost:3123/api/status?url=https://example.com" | grep -q isUp
+          # Self-contained WHOIS (port 43, IANA -> registry -> registrar)
+          curl -fsS "http://localhost:3123/api/whois?url=https://github.com" | tee whois.json | grep -qi '"Domain_Name":"github.com"'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w3bch3ck-web
+          path: dist/w3bch3ck-web.zip
+          if-no-files-found: error
+
+  android:
+    name: Android APK
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: yarn
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - name: Android SDK packages (SDK is preinstalled on the runner)
+        run: |
+          SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
+          yes | "$SDKM" --licenses > /dev/null || true
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+      - run: yarn install --frozen-lockfile --ignore-engines
+      - name: Build UI
+        run: yarn build
+        env:
+          CI: true
+      - name: Prepare Android project (Capacitor)
+        run: ./tools/prepare-android.sh
+      - name: Build APK
+        working-directory: android
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          chmod +x gradlew
+          mkdir -p ../dist
+          if [ -n "$KEYSTORE_B64" ]; then
+            # Signed release build (stable signature, updates install over previous versions)
+            echo "$KEYSTORE_B64" | base64 -d > release.jks
+            ./gradlew --no-daemon assembleRelease
+            BT=$(ls "$ANDROID_HOME/build-tools" | sort -V | tail -1)
+            "$ANDROID_HOME/build-tools/$BT/zipalign" -f 4 app/build/outputs/apk/release/app-release-unsigned.apk aligned.apk
+            "$ANDROID_HOME/build-tools/$BT/apksigner" sign --ks release.jks --ks-pass env:KEYSTORE_PASSWORD \
+              --ks-key-alias "$KEY_ALIAS" --key-pass env:KEY_PASSWORD --out ../dist/w3bch3ck-android.apk aligned.apk
+            rm -f release.jks
+          else
+            # No signing secrets: debug-signed APK (installable by sideloading)
+            ./gradlew --no-daemon assembleDebug
+            cp app/build/outputs/apk/debug/app-debug.apk ../dist/w3bch3ck-android.apk
+          fi
+          ls -la ../dist
+      - uses: actions/upload-artifact@v4
+        with:
+          name: w3bch3ck-android
+          path: dist/w3bch3ck-android.apk
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    if: github.event_name == 'push' || github.event_name == 'workflow_dispatch'
+    needs: [web, android]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Create or update the release for this version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          TAG="v$VERSION"
+          NOTES="w3bch3ck $VERSION
+
+          - **w3bch3ck-android.apk** — Android app (sideload; set your w3bch3ck server in the launch guide)
+          - **w3bch3ck-web.zip** — universal web app for Windows, macOS and Linux (Node.js 18+, run start.cmd or start.sh, then install from the browser)"
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            gh release upload "$TAG" dist/w3bch3ck-android.apk dist/w3bch3ck-web.zip --clobber
+          else
+            gh release create "$TAG" dist/w3bch3ck-android.apk dist/w3bch3ck-web.zip \
+              --target "$GITHUB_SHA" --title "w3bch3ck $VERSION" --notes "$NOTES" --latest
+          fi

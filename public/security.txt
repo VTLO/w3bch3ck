@@ -1,0 +1,2 @@
+Contact: https://github.com/VTLO/w3bch3ck/security
+Preferred-Languages: en, fr

@@ -1,0 +1,13 @@
+{
+  "appId": "io.github.vtlo.w3bch3ck",
+  "appName": "w3bch3ck",
+  "webDir": "build",
+  "server": {
+    "androidScheme": "https",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "backgroundColor": "#000000"
+  }
+}
