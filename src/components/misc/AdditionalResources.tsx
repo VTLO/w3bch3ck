@@ -248,7 +248,7 @@ const AdditionalResources = (props: { url?: string }): JSX.Element => {
       }
     </ResourceListOuter>
     <Note>
-      These tools are not affiliated with Web-Check. Please use them at your own risk.<br />
+      These tools are not affiliated with w3bch3ck. Please use them at your own risk.<br />
       At the time of listing, all of the above were available and free to use
       - if this changes, please report it via GitHub (<a href="https://github.com/VTLO/w3bch3ck">VTLO/w3bch3ck</a>).
     </Note>

@@ -6,6 +6,7 @@ import Home from 'pages/Home';
 import Results from 'pages/Results';
 import About from 'pages/About';
 import NotFound from 'pages/NotFound';
+import LaunchGuide from 'components/misc/LaunchGuide';
 import colors from 'styles/colors';
 
 const Container = Styled.main`
@@ -36,6 +37,7 @@ function App() {
         <Route path="/about" element={<About />} />
         <Route path="/results/:address" element={<Results />} />
       </Routes>
+      <LaunchGuide />
     </Container>
   );
 }

@@ -1,20 +1,45 @@
 {
   "short_name": "w3bch3ck",
-  "name": "VTLO/w3bch3ck",
+  "name": "w3bch3ck \u2014 website radar",
+  "description": "All-in-one OSINT scanner that reveals what any website exposes.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "theme_color": "#000000",
+  "background_color": "#000000",
+  "categories": [
+    "security",
+    "utilities",
+    "developer"
+  ],
   "icons": [
     {
       "src": "favicon.ico",
-      "sizes": "64x64 32x32 24x24 16x16",
+      "sizes": "64x64 48x48 32x32 16x16",
       "type": "image/x-icon"
     },
     {
-      "src": "apple-touch-icon.png",
+      "src": "android-chrome-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "android-chrome-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "maskable-512x512.png",
+      "sizes": "512x512",
       "type": "image/png",
-      "sizes": "180x180"
+      "purpose": "maskable"
+    },
+    {
+      "src": "logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
-  ],
-  "start_url": ".",
-  "display": "standalone",
-  "theme_color": "#9fef00",
-  "background_color": "#141d2b"
+  ]
 }

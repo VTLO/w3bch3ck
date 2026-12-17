@@ -16,31 +16,31 @@ body {
     sans-serif;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
-  background: #141d2b;
+  background: #000000;
 }
 
 code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
     monospace;
 }
-#fancy-background { color: var(--background, #141d2b); }
+#fancy-background { color: var(--background, #000000); }
 
 
 ::selection {
-  background: var(--primary, #9fef00);
-  color: var(--background, #141d2b);
+  background: var(--primary, #8fa9f5);
+  color: var(--background, #000000);
 }
 
 
 svg.rsm-svg {
-  background: #2a3240;
+  background: #111214;
   border-radius: 6px;
 }
 
 :root {
-  --toastify-color-dark: #111927 !important;
-  --toastify-color-info: #04e4f4 !important;
-  --toastify-color-success: #20e253 !important;
-  --toastify-color-warning: #f6f000 !important;
-  --toastify-color-error: #f80363 !important;
+  --toastify-color-dark: #111214 !important;
+  --toastify-color-info: #8fa9f5 !important;
+  --toastify-color-success: #2fd37a !important;
+  --toastify-color-warning: #e6b450 !important;
+  --toastify-color-error: #ff4d5e !important;
 }

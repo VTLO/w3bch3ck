@@ -1,0 +1,48 @@
+/* Shared UI (top bar, menu, buttons, launch guide, footer) — VTLOBIBL3 visual language. */
+:root{--bg:#000;--card:#111214;--line:#2b2d31;--tx:#f4f4f4;--mut:#9a9da3;--ac:#3e6ae1;--cy:#8fa9f5;--ok:#2fd37a;--warn:#e6b450;--danger:#ff4d5e}
+.w3,.w3-guide,.w3-menu,.w3-top,.w3-foot{font-family:Inter,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;color:var(--tx)}
+.btn{border:1px solid #fff;background:transparent;color:#fff;border-radius:4px;padding:11px 24px;font:500 14px Inter,system-ui,sans-serif;min-height:42px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.btn.p{background:var(--ac);border-color:var(--ac)}.btn.m{border-color:#555}.btn:hover{filter:brightness(1.18)}
+.btn:focus-visible,.w3 a:focus-visible,.w3 input:focus-visible,.w3-guide input:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.mut{color:var(--mut)}.sm{font-size:13px}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+
+/* top bar */
+.w3-top{position:fixed;inset:0 0 auto 0;z-index:20;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 20px;transition:background .25s}
+.w3-top.sc{background:rgba(0,0,0,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.w3-top .wm{display:flex;align-items:center;gap:10px;font-weight:600;font-size:13px;letter-spacing:.5em;text-decoration:none;color:#fff}
+.w3-top-links{display:none;gap:4px}.w3-top-links a{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:7px 12px;border-radius:4px}.w3-top-links a:hover{background:rgba(255,255,255,.12)}
+.w3-top .mb,.w3-menu .mclose{background:none;border:0;border-radius:4px;padding:7px 12px;font:500 14px Inter,system-ui,sans-serif;color:#fff;cursor:pointer}.w3-top .mb:hover{background:rgba(255,255,255,.12)}
+@media(min-width:900px){.w3-top{padding:0 36px}.w3-top-links{display:flex}}
+.w3-menu{position:fixed;inset:0;z-index:30;background:rgba(0,0,0,.97);padding:76px 28px 28px;overflow:auto}
+.w3-menu .mclose{position:absolute;top:12px;right:20px;z-index:2}
+.w3-menu .links{position:relative;z-index:1}
+.w3-menu .links a,.w3-menu .links .lnk{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);color:#fff;font:500 clamp(26px,5vw,34px) Inter,system-ui,sans-serif;text-decoration:none;padding:10px 0;cursor:pointer}
+.w3-menu .links a:hover,.w3-menu .links .lnk:hover{color:var(--cy)}
+.w3-menu small{position:relative;z-index:1;display:block;margin-top:26px;color:var(--mut);max-width:44ch}
+
+/* launch guide */
+.w3-guide{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.78);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);display:flex;align-items:center;justify-content:center;padding:16px}
+.w3-guide .panel{width:min(520px,100%);background:#0b0c0e;border-top:2px solid #fff;border-radius:0 0 6px 6px;box-shadow:0 30px 120px rgba(62,106,225,.25);overflow:hidden}
+.w3-guide .bar{height:3px;background:var(--line)}.w3-guide .bar i{display:block;height:100%;background:var(--ok);transition:width .4s}
+.w3-guide .volet{padding:22px 24px 6px;min-height:300px}
+.w3-guide .gi{color:var(--cy);margin:14px 0 4px}
+.w3-guide h2{font:500 26px/1.2 Inter,system-ui,sans-serif;margin:8px 0 10px}
+.w3-guide p{color:#c9cbd0;font-size:15px;line-height:1.6;margin:0 0 12px}
+.w3-guide .fld{display:flex;flex-direction:column;gap:6px;margin:12px 0 6px;font-size:13px;color:var(--mut)}
+.w3-guide input{background:#000;color:#fff;border:1px solid var(--line);border-radius:4px;padding:12px 14px;font:15px Inter,system-ui,sans-serif}.w3-guide input:focus{border-color:#fff;outline:0}
+.w3-guide code{color:var(--cy)}.w3-guide .err{color:var(--danger);display:block;margin-top:4px}
+.w3-guide .nav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 24px 20px;border-top:1px solid var(--line)}
+.w3-guide .nav .r{display:flex;gap:8px}.w3-guide .btn{padding:9px 18px}
+.w3-guide .dots{display:flex;gap:6px}.w3-guide .dots i{width:6px;height:6px;border-radius:50%;background:#444}.w3-guide .dots i.on{background:#fff}
+@media(max-width:480px){.w3-guide .dots{display:none}}
+
+/* footer */
+.w3-foot{border-top:1px solid var(--line);padding:30px 0 60px;margin-top:70px;background:#000}
+.w3-foot .in{max-width:1100px;margin:auto;padding:0 20px}
+.w3-foot .acc{border-bottom:1px solid var(--line)}
+.w3-foot .acc button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:#fff;padding:16px 0;font:500 16px Inter,system-ui,sans-serif;cursor:pointer}
+.w3-foot .acc b{font-weight:300;font-size:22px}
+.w3-foot ul{list-style:none;padding:0 0 14px;margin:0}.w3-foot li a{display:block;color:var(--mut);text-decoration:none;padding:6px 0}.w3-foot li a:hover{color:var(--cy)}
+.w3-foot .social{display:flex;gap:14px;justify-content:center;margin:28px 0 14px}
+.w3-foot .social a,.w3-foot .social button{color:#fff;background:none;border:0;cursor:pointer;padding:0}.w3-foot .social a:hover,.w3-foot .social button:hover{color:var(--cy)}
+.w3-foot .legal{text-align:center;color:var(--mut);font-size:13px;margin:0}

@@ -2,6 +2,9 @@ import React from 'react';
 import ReactDOM from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
 import './index.css';
+import 'styles/fx.css';
+import 'styles/ui.css';
+import { registerServiceWorker } from 'utils/pwa';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
 
@@ -20,3 +23,4 @@ root.render(
 // to log results (for example: reportWebVitals(console.log))
 // or send to an analytics endpoint. Learn more: https://bit.ly/CRA-vitals
 reportWebVitals();
+registerServiceWorker();

@@ -58,3 +58,7 @@ Thumbs.db
 *.swp
 *.swo
 
+
+# App bundles
+/dist/
+/android/

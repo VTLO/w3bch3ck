@@ -1,3 +1,4 @@
+import { getApiBase } from 'utils/runtime';
 import { useState, useEffect, useCallback, ReactNode } from 'react';
 import { useParams } from 'react-router-dom';
 import styled from 'styled-components';
@@ -239,7 +240,7 @@ const Results = (): JSX.Element => {
             { error: `Failed to get a valid response 😢\n`
             + 'This is likely due the target not exposing the required data, '
             + 'or limitations in imposed by the infrastructure this instance '
-            + 'of Web Check is running on.\n\n'
+            + 'of w3bch3ck is running on.\n\n'
             + `Error info:\n${error}`}
           ));
     });
@@ -247,7 +248,7 @@ const Results = (): JSX.Element => {
 
   const urlTypeOnly = ['url'] as AddressType[]; // Many jobs only run with these address types
 
-  const api = process.env.REACT_APP_API_ENDPOINT || '/api'; // Where is the API hosted?
+  const api = getApiBase(); // Where is the API hosted? (env, or the server set in the launch guide)
 
   // Fetch and parse IP address for given URL
   const [ipAddress, setIpAddress] = useMotherHook({

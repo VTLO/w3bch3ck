@@ -7,9 +7,11 @@ import { ReactNode } from 'react';
 
 export const StyledCard = styled.section<{ styles?: string}>`
   background: ${colors.backgroundLighter};
-  box-shadow: 4px 4px 0px ${colors.bgShadowColor};
-  border-radius: 8px;
+  border-top: 2px solid #fff;
+  border-radius: 0 0 4px 4px;
   padding: 1rem;
+  transition: background 0.2s;
+  &:hover { background: #17181b; }
   position: relative;
   margin 0.5rem;
   max-height: 64rem;

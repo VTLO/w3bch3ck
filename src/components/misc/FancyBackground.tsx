@@ -33,7 +33,7 @@ const FancyBackground = (): JSX.Element => {
     this.popPerBirth = 1;
     this.maxPop = 300;
     this.birthFreq = 2;
-    this.bgColor = '#141d2b';
+    this.bgColor = '#000000';
 
     var canvas = document.createElement('canvas');
     canvas.width = window.innerWidth;
@@ -281,8 +281,8 @@ const FancyBackground = (): JSX.Element => {
         oldAttracXY = this.dataXYtoCanvasXY(oldAttracSpot.x, oldAttracSpot.y);
   
       this.ctx.beginPath();
-      this.ctx.strokeStyle = '#9fef00';
-      this.ctx.fillStyle = '#9fef00';
+      this.ctx.strokeStyle = '#8fa9f5';
+      this.ctx.fillStyle = '#8fa9f5';
   
       // Particle trail
       this.ctx.moveTo(last.x, last.y);
@@ -306,8 +306,8 @@ const FancyBackground = (): JSX.Element => {
         false
       );
 
-      this.ctx.strokeStyle = '#9fef00';
-      this.ctx.fillStyle = '#9fef00';
+      this.ctx.strokeStyle = '#8fa9f5';
+      this.ctx.fillStyle = '#8fa9f5';
 
       this.ctx.stroke();
       this.ctx.fill();

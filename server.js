@@ -31,7 +31,7 @@ const limits = [
 // Construct a message to be returned if the user has been rate-limited
 const makeLimiterResponseMsg = (retryAfter) => {
   const why = 'This keeps the service running smoothly for everyone. '
-  + 'You can get around these limits by running your own instance of Web Check.';
+  + 'You can get around these limits by running your own instance of w3bch3ck.';
   return `You've been rate-limited, please try again in ${retryAfter} seconds.\n${why}`;
 };
 
@@ -118,6 +118,8 @@ fs.readdirSync(dirPath, { withFileTypes: true })
 // Handle SPA routing
 app.use(historyApiFallback({
   rewrites: [
+    // Results URLs contain the scanned domain (with dots), so they must still fall back to the SPA
+    { from: /^\/results\/.*$/, to: '/index.html' },
     { from: /^\/api\/.*$/, to: (context) => context.parsedUrl.path },
   ]
 }));
@@ -128,7 +130,7 @@ if (process.env.DISABLE_GUI && process.env.DISABLE_GUI !== 'false') {
     const placeholderContent = await fs.promises.readFile(placeholderFilePath, 'utf-8');
     const htmlContent = placeholderContent.replace(
       '<!-- CONTENT -->', 
-      'Web-Check API is up and running!<br />Access the endpoints at '
+      'w3bch3ck API is up and running!<br />Access the endpoints at '
       +'<a href="/api"><code>/api</code></a>'
     );
 

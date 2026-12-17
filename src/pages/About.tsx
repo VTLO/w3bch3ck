@@ -179,7 +179,7 @@ const About = (): JSX.Element => {
 
       <Heading as="h2" size="medium" color={colors.primary}>Deploy your own Instance</Heading>
       <Section>
-        <p>Web-Check is designed to be easily self-hosted.</p>
+        <p>w3bch3ck is designed to be easily self-hosted.</p>
         <Heading as="h3" size="small" color={colors.primary}>Option #1 - Netlify</Heading>
         <p>Click the button below to deploy to Netlify</p>
         <a target="_blank" rel="noreferrer" href="https://app.netlify.com/start/deploy?repository=https://github.com/VTLO/w3bch3ck">
@@ -188,7 +188,7 @@ const About = (): JSX.Element => {
 
         <Heading as="h3" size="small" color={colors.primary}>Option #2 - Vercel</Heading>
         <p>Click the button below to deploy to Vercel</p>
-        <a target="_blank" rel="noreferrer" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FVTLO%2Fw3bch3ck&project-name=web-check&repository-name=web-check-fork&demo-title=Web-Check%20Demo&demo-description=Check%20out%20web-check.xyz%20to%20see%20a%20live%20demo%20of%20this%20application%20running.&demo-url=https%3A%2F%2Fweb-check.xyz&demo-image=https%3A%2F%2Fraw.githubusercontent.com%2FLissy93%2Fweb-check%2Fmaster%2F.github%2Fscreenshots%2Fweb-check-screenshot10.png">
+        <a target="_blank" rel="noreferrer" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FVTLO%2Fw3bch3ck&project-name=w3bch3ck&repository-name=w3bch3ck&demo-title=w3bch3ck%20Demo&demo-description=Check%20out%20web-check.xyz%20to%20see%20a%20live%20demo%20of%20this%20application%20running.&demo-url=https%3A%2F%2Fweb-check.xyz&demo-image=https%3A%2F%2Fraw.githubusercontent.com%2FLissy93%2Fweb-check%2Fmaster%2F.github%2Fscreenshots%2Fweb-check-screenshot10.png">
           <img src="https://vercel.com/button" alt="Deploy with Vercel" />
         </a>
 
@@ -217,7 +217,7 @@ const About = (): JSX.Element => {
 
         <Heading as="h3" size="small" color={colors.primary}>Configuring</Heading>
         <p>
-          There are some optional environmental variables you can specify to give you access to some additional Web-Checks.
+          There are some optional environmental variables you can specify to give you access to some additional checks.
           See the README for full list of options.
         </p>
 
@@ -268,7 +268,7 @@ const About = (): JSX.Element => {
       <Section>
       <Heading as="h3" size="small" color={colors.primary}>License</Heading>
         <b>
-          <a target="_blank" rel="noreferrer" href="https://github.com/VTLO/w3bch3ck">Web-Check</a> is distributed under the MIT license,
+          <a target="_blank" rel="noreferrer" href="https://github.com/VTLO/w3bch3ck">w3bch3ck</a> is distributed under the MIT license,
           © <a target="_blank" rel="noreferrer" href="https://github.com/VTLO">VTLO</a> { new Date().getFullYear()}
         </b>
         <br />

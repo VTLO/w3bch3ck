@@ -50,7 +50,7 @@ const Footer = (props: { isFixed?: boolean }): JSX.Element => {
       View source at <Link href={githubUrl}>github.com/VTLO/w3bch3ck</Link>
     </span>
     <span>
-      <Link href="/about">Web-Check</Link> is
+      <Link href="/about">w3bch3ck</Link> is
       licensed under <Link href={licenseUrl}>MIT</Link> -
       © <Link href={authorUrl}>VTLO</Link> {new Date().getFullYear()}
     </span>

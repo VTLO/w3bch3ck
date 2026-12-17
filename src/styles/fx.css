@@ -1,0 +1,47 @@
+/* Visual effects adapted from VTLOBIBL3: scroll-driven tiles, scanner, blinds, ripple rings, fold menu, volets. */
+.fx-scene{position:relative;overflow:hidden;isolation:isolate}
+.fx-scene .fxl{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.fx-scene .fxl .tl{position:absolute;perspective:1000px}
+.fx-scene .fxl .t{position:absolute;background-repeat:no-repeat;will-change:transform,opacity;backface-visibility:hidden}
+.fx-scene .shade{position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(0,0,0,.55) 0,transparent 30%,transparent 50%,#000 100%)}
+.fx-scene>.fx-content{position:relative;z-index:2}
+.fx-scene .fxn{position:absolute;right:16px;bottom:10px;z-index:3}
+.fxn{font:400 11px 'JetBrains Mono',ui-monospace,monospace;color:#7d8088;letter-spacing:.08em;text-transform:uppercase}
+.fx-scene .fxl .im{position:absolute;inset:0;background-position:50% 40%;background-size:cover;background-repeat:no-repeat;clip-path:inset(0 0 calc(100% - var(--r,100%)) 0)}
+.fx-scene .fxl .ln{position:absolute;left:0;right:0;top:var(--r,100%);height:2px;background:linear-gradient(90deg,transparent,#8fa9f5,transparent);box-shadow:0 0 24px 6px rgba(143,169,245,.55)}
+.fx-scene .fxl .crack{position:absolute;left:0;right:0;top:50%;height:2px;background:linear-gradient(90deg,transparent,#fff,transparent);box-shadow:0 0 22px 4px rgba(255,255,255,.4)}
+
+/* reveal on scroll */
+.rv{opacity:0;transform:translateY(16px);transition:opacity .6s,transform .6s}
+.rv.on{opacity:1;transform:none}
+
+/* ripple rings (Analyze button) */
+.ring{position:absolute;width:20px;height:20px;margin:-10px;border-radius:50%;border:1px solid #fff;opacity:0;pointer-events:none;animation:w3b-ring 1s ease-out forwards}
+@keyframes w3b-ring{0%{transform:scale(.3);opacity:.9}100%{transform:scale(9);opacity:0}}
+
+/* fold-down menu strips */
+.mf{position:absolute;inset:0;display:flex;flex-direction:column;perspective:900px;opacity:.4;pointer-events:none;overflow:hidden}
+.mf i{flex:1;background-image:var(--mf-img);background-repeat:no-repeat;background-size:auto 600%;transform-origin:50% 0;animation:w3b-fold .8s cubic-bezier(.2,.8,.2,1) both}
+.mf i:nth-child(1){background-position:50% 0}.mf i:nth-child(2){background-position:50% 20%;animation-delay:.07s}.mf i:nth-child(3){background-position:50% 40%;animation-delay:.14s}
+.mf i:nth-child(4){background-position:50% 60%;animation-delay:.21s}.mf i:nth-child(5){background-position:50% 80%;animation-delay:.28s}.mf i:nth-child(6){background-position:50% 100%;animation-delay:.35s}
+@keyframes w3b-fold{from{transform:rotateX(-100deg);opacity:0}to{transform:none;opacity:1}}
+
+/* volet: panels that flip down when opened */
+.volet{transform-origin:top;animation:w3b-volet .7s cubic-bezier(.2,.8,.2,1) both}
+@keyframes w3b-volet{from{transform:perspective(700px) rotateX(-88deg);opacity:0}to{transform:perspective(700px) rotateX(0);opacity:1}}
+
+/* wave drawing */
+.wave{width:100%;height:60px;display:block}
+.wave path{fill:none;stroke:#e9b44c;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;animation:w3b-draw 1.8s ease-out forwards}
+@keyframes w3b-draw{to{stroke-dashoffset:0}}
+
+/* floating readouts (telemetry panels) */
+.readout{animation:w3b-float 4s ease-in-out infinite}
+@keyframes w3b-float{50%{transform:translateY(-8px)}}
+.hint{display:inline-block;font:400 12px 'JetBrains Mono',ui-monospace,monospace;color:#aaa;animation:w3b-hint 1.6s ease-in-out infinite}
+@keyframes w3b-hint{50%{transform:translateY(6px)}}
+
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
