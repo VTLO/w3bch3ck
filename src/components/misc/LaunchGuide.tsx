@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import {
-  guideSeen, markGuideSeen, isNativeApp, isInstalledApp, needsServer,
+  guideSeen, markGuideSeen, isNativeApp, isInstalledApp,
   getServerSetting, setServerSetting, normaliseServer,
 } from 'utils/runtime';
 import Icon from 'components/fx/Icon';
@@ -20,7 +20,7 @@ const LaunchGuide = () => {
   const [err, setErr] = useState('');
 
   useEffect(() => {
-    if (!guideSeen() || needsServer()) { setStep(needsServer() && guideSeen() ? 3 : 0); setOpen(true); }
+    if (!guideSeen()) { setStep(0); setOpen(true); }
     const show = () => { setStep(0); setServer(getServerSetting()); setOpen(true); };
     window.addEventListener('w3b:guide', show);
     return () => window.removeEventListener('w3b:guide', show);
@@ -53,11 +53,11 @@ const LaunchGuide = () => {
             <>
               <p>
                 Scans run on a w3bch3ck server (the API). {native
-                  ? 'This Android app has no built-in server: enter the address of your server (e.g. the universal web app running on your computer).'
+                  ? 'This Android app has its own built-in server, so it works without a computer. Leave the field empty to use it, or enter another w3bch3ck server (e.g. the universal web app on your computer) to run the browser-based checks — screenshot and tech stack — there.'
                   : 'In a browser, the server hosting this page is used by default — leave the field empty unless you want another instance.'}
               </p>
               <label className="fld">
-                <span>API server {native ? '(required)' : '(optional)'}</span>
+                <span>API server (optional)</span>
                 <input value={server} onChange={e => { setServer(e.target.value); setErr(''); }} placeholder="https://w3bch3ck.example.com" inputMode="url" autoCapitalize="off" spellCheck={false} />
               </label>
               {server && normaliseServer(server) && <small className="mut">Requests go to <code>{normaliseServer(server)}</code></small>}

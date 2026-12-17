@@ -42,12 +42,31 @@ export const normaliseServer = (input: string): string => {
 export const getServerSetting = (): string => store.get(API_KEY) || '';
 export const setServerSetting = (v: string) => store.set(API_KEY, v ? normaliseServer(v) : null);
 
+/** Port of the w3bch3ck server embedded in the Android app (listens on 127.0.0.1 only). */
+export const BUILTIN_API = 'http://127.0.0.1:38517/api';
+
+/** True when the Android app scans with its built-in server (no other server was set). */
+export const usesBuiltinEngine = (): boolean =>
+  isNativeApp() && !getServerSetting() && !process.env.REACT_APP_API_ENDPOINT;
+
 /** Base URL of the w3bch3ck API that performs the checks. */
 export const getApiBase = (): string =>
-  getServerSetting() || process.env.REACT_APP_API_ENDPOINT || '/api';
+  getServerSetting() || process.env.REACT_APP_API_ENDPOINT || (isNativeApp() ? BUILTIN_API : '/api');
 
-/** The native app has no bundled backend, so it needs a server before scanning. */
-export const needsServer = (): boolean => isNativeApp() && !getServerSetting() && !process.env.REACT_APP_API_ENDPOINT;
+let engineReady = false;
+/** Resolves once the built-in server answers (it needs a few seconds after the first launch). */
+export const waitForEngine = async (timeoutMs = 30000): Promise<boolean> => {
+  if (engineReady || !usesBuiltinEngine()) return true;
+  const until = Date.now() + timeoutMs;
+  while (Date.now() < until) {
+    try {
+      const r = await fetch(`${BUILTIN_API}/health`, { cache: 'no-store' });
+      if (r.ok) { engineReady = true; return true; }
+    } catch { /* not listening yet */ }
+    await new Promise(res => setTimeout(res, 500));
+  }
+  return false;
+};
 
 export const guideSeen = (): boolean => store.get(GUIDE_KEY) === 'done';
 export const markGuideSeen = () => store.set(GUIDE_KEY, 'done');

@@ -12,7 +12,7 @@ const middleware = require('./_common/middleware');
 // https://statvoo.com/dl/top-1million-sites.csv.zip
 
 const FILE_URL = 'https://s3-us-west-1.amazonaws.com/umbrella-static/top-1m.csv.zip';
-const TEMP_FILE_PATH = '/tmp/top-1m.csv';
+const TEMP_FILE_PATH = require('path').join(require('os').tmpdir(), 'top-1m.csv');
 
 const handler = async (url) => {
   let domain = null;
@@ -33,7 +33,7 @@ if (!fs.existsSync(TEMP_FILE_PATH)) {
 
   await new Promise((resolve, reject) => {
     response.data
-      .pipe(unzipper.Extract({ path: '/tmp' }))
+      .pipe(unzipper.Extract({ path: require('os').tmpdir() }))
       .on('close', resolve)
       .on('error', reject);
   });

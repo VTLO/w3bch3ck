@@ -46,3 +46,7 @@
 .w3-foot .social{display:flex;gap:14px;justify-content:center;margin:28px 0 14px}
 .w3-foot .social a,.w3-foot .social button{color:#fff;background:none;border:0;cursor:pointer;padding:0}.w3-foot .social a:hover,.w3-foot .social button:hover{color:var(--cy)}
 .w3-foot .legal{text-align:center;color:var(--mut);font-size:13px;margin:0}
+.w3-engine{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px;background:#000}
+.w3-engine .panel{max-width:420px;width:100%;border-top:2px solid #fff;padding:22px 4px;color:#fff}
+.w3-engine p{margin:10px 0 16px;line-height:1.5}
+.w3-engine .r{display:flex;gap:10px}

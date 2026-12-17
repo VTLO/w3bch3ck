@@ -57,6 +57,7 @@
     "traceroute": "^1.0.0",
     "typescript": "^5.1.6",
     "unzipper": "^0.10.14",
+    "w3bch3ck-node-runtime": "link:./mobile/node-runtime",
     "wappalyzer": "^6.10.65",
     "web-vitals": "^3.4.0",
     "xml2js": "^0.6.2"

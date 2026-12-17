@@ -66,14 +66,26 @@ jobs:
         run: |
           SDKM=$(ls -d "$ANDROID_HOME"/cmdline-tools/*/bin/sdkmanager | sort -V | tail -1)
           yes | "$SDKM" --licenses > /dev/null || true
-          "$SDKM" "platforms;android-35" "build-tools;35.0.0" > /dev/null
+          "$SDKM" "platforms;android-35" "build-tools;35.0.0" "ndk;27.0.12077973" "cmake;3.22.1" > /dev/null
       - run: yarn install --frozen-lockfile --ignore-engines
       - name: Build UI
         run: yarn build
         env:
           CI: true
-      - name: Prepare Android project (Capacitor)
+      - name: Prepare Android project (Capacitor + embedded server)
         run: ./tools/prepare-android.sh
+      # The app embeds Node 18 (nodejs-mobile): check the packaged server starts on it.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 18.20.4
+      - name: Smoke-test the embedded server on Node 18
+        run: |
+          rm -rf /tmp/np && mkdir /tmp/np && unzip -q mobile/build/assets/nodejs-project.zip -d /tmp/np
+          (cd /tmp/np && node main.js > /tmp/np.log 2>&1 &)
+          for i in $(seq 1 30); do curl -sf http://127.0.0.1:38517/api/health && break; sleep 1; done
+          curl -sf http://127.0.0.1:38517/api/health | grep -q '"platform":"android"' || { cat /tmp/np.log; exit 1; }
+          curl -s "http://127.0.0.1:38517/api/screenshot?url=https://github.com" | grep -q skipped
+          curl -sf "http://127.0.0.1:38517/api/status?url=https://github.com" | grep -q isUp
       - name: Build APK
         working-directory: android
         env:

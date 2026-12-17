@@ -37,6 +37,8 @@ const handler = async (domain) => {
           });
         });
 
+        req.on('error', reject); // e.g. DNS or network failure; unhandled, it crashed the server
+        req.setTimeout(10000, () => req.destroy(new Error('DNS-over-HTTPS request timed out')));
         req.end();
       });
 

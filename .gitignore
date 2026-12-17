@@ -54,3 +54,6 @@ Thumbs.db
 # App bundles
 /dist/
 /android/
+/mobile/build/
+/mobile/node-runtime/android/build/
+/mobile/node-runtime/android/.cxx/

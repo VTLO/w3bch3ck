@@ -8,7 +8,7 @@ import Icon from 'components/fx/Icon';
 import { revealAll, ripple, wavePath } from 'components/fx/engine';
 import docs from 'utils/docs';
 import { determineAddressType } from 'utils/address-type-checker';
-import { DOWNLOADS, REPO_URL, needsServer, openGuide } from 'utils/runtime';
+import { DOWNLOADS, REPO_URL, openGuide } from 'utils/runtime';
 import 'styles/home.css';
 
 type Img = 'network' | 'shield' | 'speed' | 'privacy';
@@ -37,7 +37,7 @@ const CATEGORIES: Category[] = [
 ];
 
 const DL = [
-  { k: 'Android · APK', t: 'w3bch3ck for Android', d: 'Sideload on any Android 6+ device. Connect it to your w3bch3ck server in the launch guide.', h: DOWNLOADS.apk, icon: 'phone' },
+  { k: 'Android · APK', t: 'w3bch3ck for Android', d: 'Sideload on any Android 7+ device. The scan server is built in: it works on its own, no computer needed.', h: DOWNLOADS.apk, icon: 'phone' },
   { k: 'Windows · macOS · Linux', t: 'Universal web app', d: 'Self-contained bundle: unzip, run start.cmd or start.sh (Node.js 18+), then install it from your browser as an app.', h: DOWNLOADS.web, icon: 'desktop' },
   { k: 'Source', t: 'Source code', d: 'Build, audit and run w3bch3ck from source.', h: REPO_URL, icon: 'code' },
 ];
@@ -65,8 +65,6 @@ const Home = (): JSX.Element => {
       setErrMsg('Enter a URL, domain or IP address');
     } else if (addressType === 'err') {
       setErrMsg('Must be a valid URL, IPv4 or IPv6 address');
-    } else if (needsServer()) {
-      setErrMsg('Set your w3bch3ck server first'); openGuide();
     } else {
       if (addressType === 'url' && !/^https?:\/\//i.test(address)) address = 'https://' + address;
       const resultRouteParams: NavigateOptions = { state: { address, addressType } };
@@ -171,7 +169,7 @@ const Home = (): JSX.Element => {
       <section className="in">
         <div className="related rv" style={{ '--rel-img': 'url(/fx/network.svg)' } as React.CSSProperties}>
           <small>Your own server</small>
-          <p>Start the universal web app on any computer, then point the Android app at it: every scan stays on infrastructure you control.</p>
+          <p>The Android app carries its own scan server on the device. The universal web app runs the same server on any computer, and the Android app can use it too for the browser-based checks: every scan stays on hardware you control.</p>
         </div>
         <div className="ctas">
           <a className="btn p" href="/about#api-documentation">API documentation</a>

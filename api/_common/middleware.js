@@ -37,6 +37,10 @@ const commonMiddleware = (handler) => {
         );
       }
     } catch (error) {
+      // Checks that cannot run on this platform (e.g. headless browser on Android) are reported as skipped
+      if (error.code === 'W3B_UNSUPPORTED' || /^Not available in the Android app/.test(error.message)) {
+        return response.status(200).json({ skipped: error.message });
+      }
       let errorCode = 500;
       if (error.message.includes('timed-out') || response.statusCode === 504) {
         errorCode = 408;
