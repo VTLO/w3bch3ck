@@ -1,0 +1,62 @@
+// Embedded Node.js runtime (nodejs-mobile) for the w3bch3ck Android app.
+// Inputs are produced by tools/prepare-android.sh into mobile/build/ (not committed):
+//   mobile/build/libnode/{include,bin/<abi>/libnode.so}   nodejs-mobile prebuilt
+//   mobile/build/assets/nodejs-project.zip                the w3bch3ck server
+apply plugin: 'com.android.library'
+
+ext {
+    mobileBuild = new File(rootProject.projectDir, '../mobile/build').canonicalFile
+    libnodeDir = new File(mobileBuild, 'libnode')
+}
+
+android {
+    namespace 'io.github.vtlo.w3bch3ck.noderuntime'
+    compileSdk project.hasProperty('compileSdkVersion') ? rootProject.ext.compileSdkVersion : 35
+    ndkVersion '27.0.12077973'
+
+    defaultConfig {
+        minSdkVersion project.hasProperty('minSdkVersion') ? rootProject.ext.minSdkVersion : 24
+        targetSdkVersion project.hasProperty('targetSdkVersion') ? rootProject.ext.targetSdkVersion : 35
+        externalNativeBuild {
+            cmake {
+                cppFlags '-std=c++17'
+                arguments "-DLIBNODE_DIR=${libnodeDir}", '-DANDROID_STL=c++_shared'
+            }
+        }
+        ndk { abiFilters 'arm64-v8a', 'armeabi-v7a', 'x86_64' }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path 'src/main/cpp/CMakeLists.txt'
+            version '3.22.1'
+        }
+    }
+
+    sourceSets {
+        main {
+            jniLibs.srcDirs = [new File(libnodeDir, 'bin')]
+            assets.srcDirs += [new File(mobileBuild, 'assets')]
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_21
+        targetCompatibility JavaVersion.VERSION_21
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+}
+
+dependencies {
+    implementation project(':capacitor-android')
+}
+
+preBuild.doFirst {
+    if (!new File(libnodeDir, 'bin/arm64-v8a/libnode.so').exists() || !new File(mobileBuild, 'assets/nodejs-project.zip').exists()) {
+        throw new GradleException('Embedded server not prepared: run ./tools/prepare-android.sh first')
+    }
+}

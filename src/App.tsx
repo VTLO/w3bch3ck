@@ -7,6 +7,7 @@ import Results from 'pages/Results';
 import About from 'pages/About';
 import NotFound from 'pages/NotFound';
 import LaunchGuide from 'components/misc/LaunchGuide';
+import EngineGate from 'components/misc/EngineGate';
 import colors from 'styles/colors';
 
 const Container = Styled.main`
@@ -35,7 +36,7 @@ function App() {
         <Route path="*" element={<NotFound />} />
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
-        <Route path="/results/:address" element={<Results />} />
+        <Route path="/results/:address" element={<EngineGate><Results /></EngineGate>} />
       </Routes>
       <LaunchGuide />
     </Container>

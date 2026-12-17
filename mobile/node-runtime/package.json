@@ -1,0 +1,12 @@
+{
+  "name": "w3bch3ck-node-runtime",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Capacitor plugin that runs the w3bch3ck server inside the Android app (nodejs-mobile)",
+  "license": "MIT",
+  "author": { "name": "VTLO", "url": "https://github.com/VTLO" },
+  "main": "index.js",
+  "capacitor": {
+    "android": { "src": "android" }
+  }
+}

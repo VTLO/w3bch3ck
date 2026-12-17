@@ -12,14 +12,16 @@ Maintained by [VTLO](https://github.com/VTLO).
 
 | Platform | Get it | Notes |
 |---|---|---|
-| **Android** | [w3bch3ck-android.apk](https://github.com/VTLO/w3bch3ck/releases/latest/download/w3bch3ck-android.apk) | Android 6+. Allow "install unknown apps", then enter your w3bch3ck server in the launch guide. |
+| **Android** | [w3bch3ck-android.apk](https://github.com/VTLO/w3bch3ck/releases/latest/download/w3bch3ck-android.apk) | Android 7+ (arm64, armv7, x86_64). Allow "install unknown apps". The scan server is built in, so the app works on its own. |
 | **Windows · macOS · Linux** | [w3bch3ck-web.zip](https://github.com/VTLO/w3bch3ck/releases/latest/download/w3bch3ck-web.zip) | Needs [Node.js 18+](https://nodejs.org). Unzip, run `start.cmd` (Windows) or `./start.sh`, then use your browser's **Install app** button for a desktop window. |
 
 Every build is produced by [`.github/workflows/release.yml`](.github/workflows/release.yml) and attached to the [latest release](https://github.com/VTLO/w3bch3ck/releases/latest).
 
-> The scans run on a w3bch3ck **server** (the API) bundled with the universal web app. The Android app
-> has no built-in server, so point it at one you run (e.g. the web app on your computer:
-> `http://192.168.1.20:3000`).
+> The scans run on the w3bch3ck **server** (the API). Both versions include it: the universal web app
+> runs it with your computer's Node.js; the Android app embeds it with a Node.js runtime
+> ([nodejs-mobile](https://github.com/nodejs-mobile/nodejs-mobile)) that listens on `127.0.0.1` only.
+> On Android the two checks that need a desktop browser engine (screenshot, tech stack) are skipped;
+> to run them too, enter a computer's server (e.g. `http://192.168.1.20:3000`) in the launch guide.
 
 ## Getting started (from source)
 
@@ -38,9 +40,13 @@ On first launch a short guide explains the four steps (enter an address, read th
 ```bash
 yarn build
 node tools/make-web-bundle.js        # dist/w3bch3ck-web.zip
-./tools/prepare-android.sh            # Capacitor Android project in android/
-cd android && ./gradlew assembleDebug # needs JDK 21 + Android SDK
+./tools/prepare-android.sh            # Capacitor Android project in android/ + embedded server
+cd android && ./gradlew assembleDebug # needs JDK 21 + Android SDK, NDK 27.0.12077973, CMake 3.22.1
 ```
+
+`prepare-android.sh` downloads the nodejs-mobile runtime (checksum-verified) into `mobile/build/libnode`
+and packages the server with `tools/make-mobile-server.js` into `mobile/build/assets/nodejs-project.zip`.
+The bridge that starts it is the local Capacitor plugin in `mobile/node-runtime`.
 
 For a signed APK in CI, add the secrets `ANDROID_KEYSTORE_BASE64`, `ANDROID_KEYSTORE_PASSWORD`, `ANDROID_KEY_ALIAS` and `ANDROID_KEY_PASSWORD`; without them the workflow publishes a debug-signed APK.
 

@@ -4,24 +4,18 @@ const fs = require('fs');
 const path = require('path');
 const { execSync } = require('child_process');
 
-const root = path.join(__dirname, '..');
+const { pkg, root, SERVER_DEPS, exactDepsFor } = require('./server-deps');
 const out = path.join(root, 'dist', 'w3bch3ck-web');
-const pkg = require(path.join(root, 'package.json'));
 if (!fs.existsSync(path.join(root, 'build', 'index.html'))) { console.error('Run `yarn build` first.'); process.exit(1); }
 
 fs.rmSync(path.join(root, 'dist'), { recursive: true, force: true });
 fs.mkdirSync(out, { recursive: true });
 for (const f of ['build', 'api', 'public', 'server.js', 'LICENSE', '.env.example']) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 
-// Only the packages the server and API need (the UI is already compiled into build/).
-const SERVER_DEPS = ['axios', 'cheerio', 'connect-history-api-fallback', 'cors', 'csv-parser', 'dotenv',
-  'express', 'express-rate-limit', 'flatted', 'follow-redirects', 'got', 'perf_hooks', 'psl', 'puppeteer',
-  'traceroute', 'unzipper', 'url-parse', 'wappalyzer', 'xml2js'];
-const version = d => pkg.dependencies[d] || `^${require(path.join(root, 'node_modules', d, 'package.json')).version}`;
 const slim = {
   name: 'w3bch3ck-web', version: pkg.version, private: true, description: pkg.description, license: pkg.license, author: pkg.author,
   scripts: { start: 'node server.js' }, engines: { node: '>=18' },
-  dependencies: Object.fromEntries(SERVER_DEPS.map(d => [d, version(d)])),
+  dependencies: exactDepsFor(SERVER_DEPS),
 };
 fs.writeFileSync(path.join(out, 'package.json'), JSON.stringify(slim, null, 2) + '\n');
 

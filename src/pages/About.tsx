@@ -189,7 +189,9 @@ const About = (): JSX.Element => {
         <Heading as="h3" size="small" color={colors.primary}>Android</Heading>
         <p>
           Install the <a target="_blank" rel="noreferrer" href="https://github.com/VTLO/w3bch3ck/releases/latest/download/w3bch3ck-android.apk">Android APK</a>,
-          then enter the address of your w3bch3ck server (e.g. <code>http://192.168.1.20:3000</code>) in the launch guide.
+          (Android 7+). It includes the w3bch3ck server and scans on its own. Screenshot and tech-stack need a desktop
+          browser engine and are skipped there; to run them as well, enter a computer's server
+          (e.g. <code>http://192.168.1.20:3000</code>) in the launch guide.
         </p>
         <Heading as="h3" size="small" color={colors.primary}>From source</Heading>
         <pre>

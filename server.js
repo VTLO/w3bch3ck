@@ -48,6 +48,11 @@ if (process.env.API_ENABLE_RATE_LIMIT === 'true') {
   app.use('/api', limiters);
 }
 
+// Liveness probe (used by the Android app to know when its embedded server is ready)
+app.get('/api/health', (req, res) => {
+  res.json({ ok: true, version: require('./package.json').version, platform: process.env.W3B_PLATFORM || 'server' });
+});
+
 // Read and register each API function as an Express routes
 fs.readdirSync(dirPath, { withFileTypes: true })
   .filter(dirent => dirent.isFile() && dirent.name.endsWith('.js'))
@@ -156,12 +161,7 @@ app.use((req, res, next) => {
 // Print nice welcome message to user
 const printMessage = () => {
   console.log(
-    `\x1b[36m\n` +
-    '    __      __   _         ___ _           _   \n' +
-    '    \\ \\    / /__| |__ ___ / __| |_  ___ __| |__\n' +
-    '     \\ \\/\\/ / -_) \'_ \\___| (__| \' \\/ -_) _| / /\n' +
-    '      \\_/\\_/\\___|_.__/    \\___|_||_\\___\\__|_\\_\\\n' +
-    `\x1b[0m\n`,
+    `\x1b[36m\n    W 3 B C H 3 C K\x1b[0m\n`,
     `\x1b[1m\x1b[32m🚀 w3bch3ck is up and running at http://localhost:${port} \x1b[0m\n\n`,
     `\x1b[2m\x1b[36m🛟 For documentation and support, visit the GitHub repo: ` +
     `https://github.com/VTLO/w3bch3ck \n`,
@@ -169,8 +169,9 @@ const printMessage = () => {
   );
 };
 
-// Create server
-app.listen(port, () => {
-  printMessage();
-});
+// Create server (HOST is optional; the Android app binds to 127.0.0.1 only)
+const host = process.env.HOST;
+const onListen = () => printMessage();
+const server = host ? app.listen(port, host, onListen) : app.listen(port, onListen);
+server.on('error', (err) => console.error(`Server failed to start: ${err.message}`));
 

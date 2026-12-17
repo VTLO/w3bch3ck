@@ -11428,6 +11428,10 @@ victory-vendor@^36.6.8:
     d3-time "^3.0.0"
     d3-timer "^3.0.1"
 
+"w3bch3ck-node-runtime@link:./mobile/node-runtime":
+  version "0.0.0"
+  uid ""
+
 w3c-hr-time@^1.0.2:
   version "1.0.2"
   resolved "https://registry.npmjs.org/w3c-hr-time/-/w3c-hr-time-1.0.2.tgz"
