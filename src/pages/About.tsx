@@ -177,33 +177,24 @@ const About = (): JSX.Element => {
         ))}
       </Section>
 
-      <Heading as="h2" size="medium" color={colors.primary}>Deploy your own Instance</Heading>
+      <Heading as="h2" size="medium" color={colors.primary}>Run w3bch3ck</Heading>
       <Section>
-        <p>w3bch3ck is designed to be easily self-hosted.</p>
-        <Heading as="h3" size="small" color={colors.primary}>Option #1 - Netlify</Heading>
-        <p>Click the button below to deploy to Netlify</p>
-        <a target="_blank" rel="noreferrer" href="https://app.netlify.com/start/deploy?repository=https://github.com/VTLO/w3bch3ck">
-          <img src="https://www.netlify.com/img/deploy/button.svg" alt="Deploy to Netlify" />
-        </a>
-
-        <Heading as="h3" size="small" color={colors.primary}>Option #2 - Vercel</Heading>
-        <p>Click the button below to deploy to Vercel</p>
-        <a target="_blank" rel="noreferrer" href="https://vercel.com/new/clone?repository-url=https%3A%2F%2Fgithub.com%2FVTLO%2Fw3bch3ck&project-name=w3bch3ck&repository-name=w3bch3ck&demo-title=w3bch3ck%20Demo&demo-description=Check%20out%20web-check.xyz%20to%20see%20a%20live%20demo%20of%20this%20application%20running.&demo-url=https%3A%2F%2Fweb-check.xyz&demo-image=https%3A%2F%2Fraw.githubusercontent.com%2FLissy93%2Fweb-check%2Fmaster%2F.github%2Fscreenshots%2Fweb-check-screenshot10.png">
-          <img src="https://vercel.com/button" alt="Deploy with Vercel" />
-        </a>
-
-        <Heading as="h3" size="small" color={colors.primary}>Option #3 - Docker</Heading>
+        <p>w3bch3ck is a standalone app: the checks run on a small server that you start yourself.</p>
+        <Heading as="h3" size="small" color={colors.primary}>Windows, macOS &amp; Linux</Heading>
         <p>
-        A Docker container is published to <a target="_blank" rel="noreferrer" href="https://hub.docker.com/r/VTLO/w3bch3ck">DockerHub</a>
-        <br />
-        Run this command, then open <code>localhost:3000</code>
-        <pre>docker run -p 3000:3000 VTLO/w3bch3ck</pre>
+          Download the <a target="_blank" rel="noreferrer" href="https://github.com/VTLO/w3bch3ck/releases/latest/download/w3bch3ck-web.zip">universal web app</a>,
+          unzip it and run <code>start.cmd</code> (Windows) or <code>./start.sh</code> (macOS / Linux). Node.js 18+ is required.
+          Then use your browser's "Install app" button to get a desktop window.
         </p>
-
-        <Heading as="h3" size="small" color={colors.primary}>Option #4 - Manual</Heading>
+        <Heading as="h3" size="small" color={colors.primary}>Android</Heading>
+        <p>
+          Install the <a target="_blank" rel="noreferrer" href="https://github.com/VTLO/w3bch3ck/releases/latest/download/w3bch3ck-android.apk">Android APK</a>,
+          then enter the address of your w3bch3ck server (e.g. <code>http://192.168.1.20:3000</code>) in the launch guide.
+        </p>
+        <Heading as="h3" size="small" color={colors.primary}>From source</Heading>
         <pre>
         git clone https://github.com/VTLO/w3bch3ck.git<br />
-        cd web-check # Move into the project directory<br />
+        cd w3bch3ck # Move into the project directory<br />
         yarn install # Install dependencies<br />
         yarn build # Build the app for production<br />
         yarn serve # Start the app (API and GUI)<br />
@@ -282,8 +273,7 @@ const About = (): JSX.Element => {
         <hr />
         <Heading as="h3" size="small" color={colors.primary}>Privacy</Heading>
         <p>
-        Analytics are used on the demo instance (via a self-hosted Plausible instance), this only records the URL you visited but no personal data.
-        There's also some basic error logging (via a self-hosted GlitchTip instance), this is only used to help me fix bugs.
+        w3bch3ck has no analytics. Optional error reporting is only enabled if you set <code>REACT_APP_SENTRY_DSN</code> on your own build.
         <br />
         <br />
         Neither your IP address, browser/OS/hardware info, nor any other data will ever be collected or logged.

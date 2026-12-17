@@ -453,7 +453,7 @@ const ProgressLoader = (props: { loadStatus: LoadingJob[], showModal: (err: Reac
         <p className="error">
           <b>Check the browser console for logs and more info</b><br />
           It's normal for some jobs to fail, either because the host doesn't return the required info,
-          or restrictions in the lambda function, or hitting an API limit.
+          or limits on the server running the checks, or hitting an API limit.
         </p>}
         <AboutPageLink href="/about" target="_blank" rel="noreferer" >Learn More about w3bch3ck</AboutPageLink>
     </Details>

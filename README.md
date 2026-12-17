@@ -14,13 +14,12 @@ Maintained by [VTLO](https://github.com/VTLO).
 |---|---|---|
 | **Android** | [w3bch3ck-android.apk](https://github.com/VTLO/w3bch3ck/releases/latest/download/w3bch3ck-android.apk) | Android 6+. Allow "install unknown apps", then enter your w3bch3ck server in the launch guide. |
 | **Windows · macOS · Linux** | [w3bch3ck-web.zip](https://github.com/VTLO/w3bch3ck/releases/latest/download/w3bch3ck-web.zip) | Needs [Node.js 18+](https://nodejs.org). Unzip, run `start.cmd` (Windows) or `./start.sh`, then use your browser's **Install app** button for a desktop window. |
-| **Docker** | `docker run -p 3000:3000 ghcr.io/vtlo/w3bch3ck` | Full server + UI. |
 
 Every build is produced by [`.github/workflows/release.yml`](.github/workflows/release.yml) and attached to the [latest release](https://github.com/VTLO/w3bch3ck/releases/latest).
 
-> The scans run on a w3bch3ck **server** (the API). The web app uses the server it is served from;
-> the Android app has no built-in server, so point it at an instance you run (the desktop bundle or
-> Docker, e.g. `http://192.168.1.20:3000`).
+> The scans run on a w3bch3ck **server** (the API) bundled with the universal web app. The Android app
+> has no built-in server, so point it at one you run (e.g. the web app on your computer:
+> `http://192.168.1.20:3000`).
 
 ## Getting started (from source)
 

@@ -39,8 +39,7 @@ const CATEGORIES: Category[] = [
 const DL = [
   { k: 'Android · APK', t: 'w3bch3ck for Android', d: 'Sideload on any Android 6+ device. Connect it to your w3bch3ck server in the launch guide.', h: DOWNLOADS.apk, icon: 'phone' },
   { k: 'Windows · macOS · Linux', t: 'Universal web app', d: 'Self-contained bundle: unzip, run start.cmd or start.sh (Node.js 18+), then install it from your browser as an app.', h: DOWNLOADS.web, icon: 'desktop' },
-  { k: 'Docker', t: 'Container image', d: 'docker run -p 3000:3000 ghcr.io/vtlo/w3bch3ck', h: `${REPO_URL}/pkgs/container/w3bch3ck`, icon: 'box' },
-  { k: 'Source', t: 'Source code', d: 'Build, audit or deploy your own instance (Netlify, Vercel, AWS, bare metal).', h: REPO_URL, icon: 'code' },
+  { k: 'Source', t: 'Source code', d: 'Build, audit and run w3bch3ck from source.', h: REPO_URL, icon: 'code' },
 ];
 
 const Home = (): JSX.Element => {
@@ -171,8 +170,8 @@ const Home = (): JSX.Element => {
       <h2 className="ct in rv">Related links</h2>
       <section className="in">
         <div className="related rv" style={{ '--rel-img': 'url(/fx/network.svg)' } as React.CSSProperties}>
-          <small>Self-hosting</small>
-          <p>Run your own private w3bch3ck instance with Docker, Netlify or Vercel, then point the Android and desktop apps at it.</p>
+          <small>Your own server</small>
+          <p>Start the universal web app on any computer, then point the Android app at it: every scan stays on infrastructure you control.</p>
         </div>
         <div className="ctas">
           <a className="btn p" href="/about#api-documentation">API documentation</a>

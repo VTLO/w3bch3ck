@@ -14,8 +14,8 @@ fs.mkdirSync(out, { recursive: true });
 for (const f of ['build', 'api', 'public', 'server.js', 'LICENSE', '.env.example']) fs.cpSync(path.join(root, f), path.join(out, f), { recursive: true });
 
 // Only the packages the server and API need (the UI is already compiled into build/).
-const SERVER_DEPS = ['axios', 'cheerio', 'chrome-aws-lambda', 'connect-history-api-fallback', 'cors', 'csv-parser', 'dotenv',
-  'express', 'express-rate-limit', 'flatted', 'follow-redirects', 'got', 'perf_hooks', 'psl', 'puppeteer', 'puppeteer-core',
+const SERVER_DEPS = ['axios', 'cheerio', 'connect-history-api-fallback', 'cors', 'csv-parser', 'dotenv',
+  'express', 'express-rate-limit', 'flatted', 'follow-redirects', 'got', 'perf_hooks', 'psl', 'puppeteer',
   'traceroute', 'unzipper', 'url-parse', 'wappalyzer', 'xml2js'];
 const version = d => pkg.dependencies[d] || `^${require(path.join(root, 'node_modules', d, 'package.json')).version}`;
 const slim = {
@@ -25,7 +25,7 @@ const slim = {
 };
 fs.writeFileSync(path.join(out, 'package.json'), JSON.stringify(slim, null, 2) + '\n');
 
-// chrome-aws-lambda pins an old puppeteer-core peer; the server works with the newer one.
+// Some upstream packages declare outdated peer ranges; install anyway.
 fs.writeFileSync(path.join(out, '.npmrc'), 'legacy-peer-deps=true\nfund=false\naudit=false\n');
 fs.writeFileSync(path.join(out, 'start.sh'), `#!/usr/bin/env sh
 # w3bch3ck — start the universal web app (macOS / Linux)

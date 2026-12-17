@@ -9,14 +9,6 @@
 /build/
 
 # ------------------------
-#         DEPLOYMENT
-# ------------------------
-.vercel/
-.netlify/
-.webpack/
-.serverless/
-
-# ------------------------
 #         DEPENDENCIES
 # ------------------------
 node_modules/

@@ -121,8 +121,7 @@ jobs:
           NOTES="w3bch3ck $VERSION
 
           - **w3bch3ck-android.apk** — Android app (sideload; set your w3bch3ck server in the launch guide)
-          - **w3bch3ck-web.zip** — universal web app for Windows, macOS and Linux (Node.js 18+, run start.cmd or start.sh, then install from the browser)
-          - Docker: \`docker run -p 3000:3000 ghcr.io/vtlo/w3bch3ck\`"
+          - **w3bch3ck-web.zip** — universal web app for Windows, macOS and Linux (Node.js 18+, run start.cmd or start.sh, then install from the browser)"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" dist/w3bch3ck-android.apk dist/w3bch3ck-web.zip --clobber
           else

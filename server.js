@@ -9,12 +9,11 @@ require('dotenv').config();
 const app = express();
 
 const port = process.env.PORT || 3000; // The port to run the server on
-const API_DIR = '/api'; // Name of the dir containing the lambda functions
-const dirPath = path.join(__dirname, API_DIR); // Path to the lambda functions dir
+const API_DIR = '/api'; // Directory containing the API checks
+const dirPath = path.join(__dirname, API_DIR); // Path to the API checks
 const guiPath = path.join(__dirname, 'build');
 const placeholderFilePath = path.join(__dirname, 'public', 'placeholder.html');
 const handlers = {}; // Will store list of API endpoints
-process.env.WC_SERVER = 'true'; // Tells middleware to return in non-lambda mode
 
 // Enable CORS
 app.use(cors({
@@ -67,7 +66,7 @@ fs.readdirSync(dirPath, { withFileTypes: true })
     });
   });
 
-  // Create a single API endpoint to execute all lambda functions
+  // Create a single API endpoint to execute all checks
   app.get('/api', async (req, res) => {
     const results = {};
     const { url } = req.query;

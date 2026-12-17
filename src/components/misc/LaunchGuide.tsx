@@ -53,7 +53,7 @@ const LaunchGuide = () => {
             <>
               <p>
                 Scans run on a w3bch3ck server (the API). {native
-                  ? 'This Android app has no built-in server: enter the address of your instance (e.g. a Docker container on your network).'
+                  ? 'This Android app has no built-in server: enter the address of your server (e.g. the universal web app running on your computer).'
                   : 'In a browser, the server hosting this page is used by default — leave the field empty unless you want another instance.'}
               </p>
               <label className="fld">

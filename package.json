@@ -11,18 +11,14 @@
     "url": "https://github.com/VTLO"
   },
   "scripts": {
-    "dev": "netlify dev",
+    "dev": "npx concurrently --names \"frontend,backend\" \"REACT_APP_API_ENDPOINT='http://localhost:3001/api' npx react-scripts start\" \"DISABLE_GUI='true' PORT='3001' API_CORS_ORIGIN='*' npx nodemon server\"",
     "serve": "node server",
     "start": "react-scripts start",
     "build": "react-scripts build",
-    "test": "react-scripts test",
-    "dev:vercel": "PLATFORM='vercel' npx vercel dev",
-    "dev:netlify": "PLATFORM='netlify' npx netlify dev",
-    "dev:node": "npx concurrently --names \"frontend,backend\" \"REACT_APP_API_ENDPOINT='http://localhost:3001/api' npx react-scripts start\" \"PLATFORM='node' DISABLE_GUI='true' PORT='3001' API_CORS_ORIGIN='*' npx nodemon server\""
+    "test": "react-scripts test"
   },
   "dependencies": {
     "@capacitor/core": "^7",
-    "@netlify/functions": "^1.6.0",
     "@sentry/react": "^7.60.0",
     "@testing-library/jest-dom": "^5.17.0",
     "@testing-library/react": "^14.0.0",
@@ -36,8 +32,6 @@
     "@types/styled-components": "^5.1.26",
     "axios": "^1.4.0",
     "cheerio": "^1.0.0-rc.12",
-    "chrome-aws-lambda": "^10.1.0",
-    "chromium": "^3.0.3",
     "connect-history-api-fallback": "^2.0.0",
     "cors": "^2.8.5",
     "csv-parser": "^3.0.0",
@@ -47,11 +41,9 @@
     "follow-redirects": "^1.15.2",
     "got": "^13.0.0",
     "jest-styled-components": "^7.1.1",
-    "netlify-cli": "^15.9.1",
     "perf_hooks": "^0.0.1",
     "psl": "^1.9.0",
     "puppeteer": "^20.9.0",
-    "puppeteer-core": "^21.0.3",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-masonry-css": "^1.0.16",
@@ -93,11 +85,6 @@
   "devDependencies": {
     "@capacitor/android": "^7",
     "@capacitor/assets": "^3",
-    "@capacitor/cli": "^7",
-    "serverless-domain-manager": "^7.1.1",
-    "serverless-offline": "^12.0.4",
-    "serverless-webpack": "^5.13.0",
-    "webpack": "^5.88.2",
-    "webpack-node-externals": "^3.0.0"
+    "@capacitor/cli": "^7"
   }
 }

@@ -49,7 +49,7 @@ const useMotherOfAllHooks = <ResultType = any>(params: UseIpAddressProps<ResultT
         }
       } else if (res.errorType && res.errorMessage) {
         const errorMessage = `${res.errorType}\n${res.errorMessage}\n\n`
-        + `This sometimes occurs on Netlify if using the free plan. You may need to upgrade to use lambda functions`;
+        + `The check could not complete on the w3bch3ck server.`;
         updateLoadingJobs(jobId, 'error', errorMessage, reset);
       } else if (res.skipped) { // Response returned a skipped message
         updateLoadingJobs(jobId, 'skipped', res.skipped, reset);
